@@ -1,0 +1,9 @@
+CompileFlags:
+  Add: [-xc++, -std=c++17]
+  Remove: [-fms-extensions, -fms-compatibility]
+  CompilationDatabase: .
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+  CheckOptions:
+    bugprone-argument-comment: 0
