@@ -1,4 +1,4 @@
-# Flutter
+# Flutter & Dart
 voice_control_app/build/
 voice_control_app/.dart_tool/
 voice_control_app/.flutter-plugins
@@ -6,6 +6,11 @@ voice_control_app/.flutter-plugins-dependencies
 voice_control_app/.metadata
 voice_control_app/.packages
 voice_control_app/pubspec.lock
+
+# Android
+voice_control_app/android/**/build/
+voice_control_app/android/.gradle/
+voice_control_app/android/local.properties
 
 # IDEs
 .vscode/

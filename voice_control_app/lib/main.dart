@@ -56,6 +56,21 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
     )..repeat(reverse: true);
   }
 
+  void _sendCommand(String cmd) {
+    if (!_bluetooth.isConnected) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('⚠️  Not connected! Tap the Bluetooth icon to connect.'),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+    _bluetooth.sendMessage(cmd);
+  }
+
   Future<void> _requestPermissions() async {
     await [
       Permission.bluetooth,
@@ -223,28 +238,28 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                             children: [
                               _FingerControlRow(
                                 name: "Thumb",
-                                onOpen: () => _bluetooth.sendMessage("1"),
-                                onClose: () => _bluetooth.sendMessage("a"),
+                                onOpen: () => _sendCommand("1"),
+                                onClose: () => _sendCommand("a"),
                               ),
                               _FingerControlRow(
                                 name: "Index",
-                                onOpen: () => _bluetooth.sendMessage("2"),
-                                onClose: () => _bluetooth.sendMessage("b"),
+                                onOpen: () => _sendCommand("2"),
+                                onClose: () => _sendCommand("b"),
                               ),
                               _FingerControlRow(
                                 name: "Middle",
-                                onOpen: () => _bluetooth.sendMessage("3"),
-                                onClose: () => _bluetooth.sendMessage("c"),
+                                onOpen: () => _sendCommand("3"),
+                                onClose: () => _sendCommand("c"),
                               ),
                               _FingerControlRow(
                                 name: "Ring",
-                                onOpen: () => _bluetooth.sendMessage("4"),
-                                onClose: () => _bluetooth.sendMessage("d"),
+                                onOpen: () => _sendCommand("4"),
+                                onClose: () => _sendCommand("d"),
                               ),
                               _FingerControlRow(
                                 name: "Pinky",
-                                onOpen: () => _bluetooth.sendMessage("5"),
-                                onClose: () => _bluetooth.sendMessage("e"),
+                                onOpen: () => _sendCommand("5"),
+                                onClose: () => _sendCommand("e"),
                               ),
                             ],
                           ),
@@ -261,7 +276,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                                   label: "FULL OPEN",
                                   icon: Icons.pan_tool,
                                   color: Colors.greenAccent,
-                                  onPressed: () => _bluetooth.sendMessage("O"),
+                                  onPressed: () => _sendCommand("O"),
                                 ),
                               ),
                               const SizedBox(width: 15),
@@ -270,7 +285,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                                   label: "FULL CLOSE",
                                   icon: Icons.front_hand,
                                   color: Colors.redAccent,
-                                  onPressed: () => _bluetooth.sendMessage("C"),
+                                  onPressed: () => _sendCommand("C"),
                                 ),
                               ),
                             ],
@@ -292,22 +307,22 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                               _GestureButton(
                                 label: "Thumbs Up",
                                 icon: Icons.thumb_up,
-                                onPressed: () => _bluetooth.sendMessage("T"),
+                                onPressed: () => _sendCommand("T"),
                               ),
                               _GestureButton(
                                 label: "Peace",
                                 icon: Icons.back_hand,
-                                onPressed: () => _bluetooth.sendMessage("P"),
+                                onPressed: () => _sendCommand("P"),
                               ),
                               _GestureButton(
                                 label: "OK Sign",
                                 icon: Icons.check_circle_outline,
-                                onPressed: () => _bluetooth.sendMessage("K"),
+                                onPressed: () => _sendCommand("K"),
                               ),
                               _GestureButton(
                                 label: "Rock On",
                                 icon: Icons.music_note,
-                                onPressed: () => _bluetooth.sendMessage("X"),
+                                onPressed: () => _sendCommand("X"),
                               ),
                             ],
                           ),
@@ -343,6 +358,17 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
               padding: const EdgeInsets.only(bottom: 30),
               child: GestureDetector(
                 onTapDown: (_) {
+                  if (!_bluetooth.isConnected) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: const Text('⚠️  Not connected! Tap the Bluetooth icon to connect.'),
+                        backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
+                        behavior: SnackBarBehavior.floating,
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                    return;
+                  }
                   _voice.startListening((text) {
                     setState(() => _lastVoiceResult = text);
                     String? cmd = _voice.parseCommand(text);
